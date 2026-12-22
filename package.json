@@ -5,6 +5,7 @@
   "type": "module",
   "scripts": {
     "build": "tsc",
+    "prestart": "tsc",
     "start": "node dist/main.js",
     "dev": "node --env-file=.env --import tsx src/main.ts",
     "set-commands": "node --env-file-if-exists=.env dist/set-commands.js"

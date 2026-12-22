@@ -22,3 +22,6 @@ Docker / Heroku / Koyeb: use the Dockerfile. Health check: /health
 - /setskip N now really starts indexing from message N.
 - /logs now works (a log file is written).
 - Long queries no longer break PREV/NEXT. Page buttons expire on restart.
+
+## BotClusters
+    CLUSTER_xx=["autofilter","https://github.com/USER/REPO","main","npm start",{"BOT_TOKEN":"...","API_ID":"...","API_HASH":"...","DATABASE_URI":"...","DATABASE_NAME":"...","COLLECTION_NAME":"...","ADMINS":"...","CHANNELS":"...","PORT":"8081"},"node:22"]

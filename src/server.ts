@@ -12,7 +12,7 @@ a{display:inline-block;margin-top:20px;padding:8px 20px;background:#238636;borde
 <a href="/health">Health Check</a></div></body></html>`;
 
 export function startWebServer() {
-  createServer((req, res) => {
+  const server = createServer((req, res) => {
     if (req.url === "/health") {
       res.writeHead(200, { "content-type": "application/json" });
       res.end(JSON.stringify({ status: "ok", bot: "running" }));
@@ -22,7 +22,9 @@ export function startWebServer() {
     } else {
       res.writeHead(404).end();
     }
-  }).listen(PORT, "0.0.0.0", () => log.info("🌐 Web server listening on port", PORT));
+  });
+  server.on("error", (e) => log.warn("Web server not started:", e.message));
+  server.listen(PORT, "0.0.0.0", () => log.info("🌐 Web server listening on port", PORT));
 
   if (!URL_KEEPALIVE) return log.info("URL not set — keep-alive ping disabled.");
   setInterval(async () => {
