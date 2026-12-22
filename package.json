@@ -1,0 +1,28 @@
+{
+  "name": "auto-filter-bot",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc",
+    "start": "node dist/main.js",
+    "dev": "node --env-file=.env --import tsx src/main.ts",
+    "set-commands": "node --env-file-if-exists=.env dist/set-commands.js"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "dependencies": {
+    "@grammyjs/auto-retry": "^2.0.2",
+    "@grammyjs/runner": "^2.0.3",
+    "big-integer": "^1.6.52",
+    "grammy": "^1.48.0",
+    "mongodb": "^6.22.0",
+    "telegram": "^2.26.22"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "tsx": "^4.23.16",
+    "typescript": "^7.1.2"
+  }
+}
